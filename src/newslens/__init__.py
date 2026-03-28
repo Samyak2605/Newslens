@@ -1,0 +1,2 @@
+"""NewsLens package."""
+
