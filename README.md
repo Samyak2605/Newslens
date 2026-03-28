@@ -1,47 +1,58 @@
 # NewsLens
 
-**NewsLens** is an end-to-end GenAI news intelligence system that combines **hybrid retrieval**, **multi-document reasoning**, and **grounded generation** to help users explore, summarize, and analyze large collections of news articles.
+NewsLens is a production-grade GenAI system for news intelligence that enables users to search, summarize, and analyze large-scale news data using Retrieval-Augmented Generation (RAG).
 
-It was built as a **production-style RAG application** with a modular backend, API layer, evaluation pipeline, and interactive web UI.
+It combines hybrid retrieval, multi-document reasoning, and grounded LLM generation to deliver accurate, citation-backed insights across diverse news sources.
 
-## Why This Project Stands Out
+---
 
-- Built a full **multi-document RAG system**, not just a single chatbot
-- Combines **semantic search + BM25 + RRF fusion + reranking**
-- Supports **search, summarization, conversational QA, and trend analysis**
-- Returns **grounded answers with citations and latency metrics**
-- Includes both a **FastAPI backend** and a **Gradio frontend**
-- Designed with **evaluation, modularity, and deployment-readiness** in mind
+## Problem
 
-## Core Capabilities
+Modern news consumption suffers from information overload and fragmented context across multiple sources. Traditional search systems return isolated documents but fail to synthesize insights across articles.
 
-- **Hybrid Retrieval**
-  - Semantic retrieval with `BAAI/bge-small-en-v1.5`
-  - BM25 keyword retrieval
-  - Reciprocal Rank Fusion (RRF)
-  - Cross-encoder reranking with `cross-encoder/ms-marco-MiniLM-L-6-v2`
+---
 
-- **Grounded Generation**
-  - Groq-powered answer generation with `llama-3.1-8b-instant`
-  - One-line, short, and detailed summaries
-  - Multi-document reasoning across retrieved articles
-  - Citation-backed responses using headline + metadata
+## Solution
 
-- **News Intelligence Workflows**
-  - Search relevant documents
-  - Summarize retrieved evidence
-  - Chat over the news corpus
-  - Analyze trends across multiple articles
-  - Filter by category and date
+NewsLens addresses this by building a hybrid RAG pipeline that performs multi-document reasoning over a news corpus, enabling:
 
-- **System Features**
-  - FastAPI endpoints for programmatic usage
-  - Gradio UI for local interactive exploration
-  - Config-driven structure
-  - Logging and latency reporting
-  - Evaluation dataset + RAGAS comparison pipeline
+- Context-aware search
+- Multi-level summarization
+- Conversational querying
+- Trend analysis across articles
 
-https://github.com/user-attachments/assets/f02aad5c-fd6d-4645-90d1-d30dcff42de7
+Unlike basic RAG chatbots, NewsLens supports **cross-document reasoning and trend synthesis**, making it closer to real-world GenAI systems used in production.
+
+---
+
+## Key Features
+
+### Hybrid Retrieval Pipeline
+- Semantic search using `BAAI/bge-small-en-v1.5`
+- BM25 keyword retrieval
+- Reciprocal Rank Fusion (RRF)
+- Cross-encoder reranking (`ms-marco-MiniLM-L-6-v2`)
+
+### Grounded Generation
+- LLM-powered responses using Groq (`llama-3.1-8b-instant`)
+- Strict grounding to retrieved context
+- Citation-backed answers using metadata
+
+### News Intelligence Workflows
+- Search relevant articles
+- Multi-level summarization (one-line, short, detailed)
+- Chat over the news corpus (multi-turn)
+- Trend analysis across multiple documents
+- Category and time-based filtering
+
+### System Capabilities
+- Multi-document reasoning across retrieved evidence
+- Query-aware retrieval with configurable modes
+- Latency tracking for retrieval, reranking, and generation
+
+---
+https://github.com/user-attachments/assets/c958e298-0065-49d2-a6dc-c227c0fa9d5b
+
 
 ## Architecture
 
@@ -65,32 +76,35 @@ Grounded Generation with Citations
 FastAPI + Gradio UI
 ```
 
+
+---
+
 ## Tech Stack
 
-- **Backend:** Python, FastAPI
-- **Frontend:** Gradio
-- **Vector DB:** ChromaDB
-- **Embedding Model:** `BAAI/bge-small-en-v1.5`
-- **Reranker:** `cross-encoder/ms-marco-MiniLM-L-6-v2`
-- **LLM Provider:** Groq
-- **LLM Model:** `llama-3.1-8b-instant`
-- **Evaluation:** RAGAS
-- **Data Processing:** pandas, NumPy
+- Backend: FastAPI, Python
+- Frontend: Gradio
+- Vector Store: ChromaDB
+- Embeddings: BAAI/bge-small-en-v1.5
+- Reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+- LLM: Groq (llama-3.1-8b-instant)
+- Evaluation: RAGAS
+- Data Processing: pandas, NumPy
+
+---
 
 ## Dataset Handling
 
-Dataset used:
+Dataset:
 
 - Path: `data/raw/news_dataset.json`
 - Format: JSON Lines
-- Fields: `category`, `headline`, `short_description`, `authors`, `date`
+- Fields: category, headline, short_description, authors, date
 
-Processing rules:
+Processing:
 
-- Load only the **first 20,000 rows**
-- Drop rows where `short_description` length is **less than 30**
-- Create documents as:
-
+- Load only first 20,000 rows
+- Drop rows where `short_description` < 30 characters
+- Construct documents:
 ```text
 headline + " — " + short_description
 ```
