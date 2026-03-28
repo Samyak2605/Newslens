@@ -41,25 +41,7 @@ It was built as a **production-style RAG application** with a modular backend, A
   - Logging and latency reporting
   - Evaluation dataset + RAGAS comparison pipeline
 
-## Demo
-
-Add your assets here before publishing:
-
-- **Demo Video:** `demo/newslens-demo.mp4`
-- **Screenshots:** `demo/search.png`, `demo/chat.png`, `demo/trends.png`
-
-Suggested final section after you add your recording:
-
-```md
-## Demo
-
-- Video walkthrough: [Watch Demo](./demo/newslens-demo.mp4)
-- Search & Summarize UI
-- Chat with News
-- Trend Analysis
-```
-
-If you upload the demo to Loom, Google Drive, or YouTube, replace the local file link with the public URL.
+https://github.com/user-attachments/assets/f02aad5c-fd6d-4645-90d1-d30dcff42de7
 
 ## Architecture
 
@@ -272,43 +254,5 @@ NewsLens/
 └── README.md
 ```
 
-## Resume-Ready Highlights
 
-You can directly derive bullet points like these from the project:
 
-- Built an end-to-end **multi-document RAG system** for news intelligence using **FastAPI, Gradio, ChromaDB, BM25, RRF, and reranking**
-- Implemented **citation-grounded summarization, conversational retrieval, trend analysis, and metadata filtering**
-- Designed a **hybrid retrieval pipeline** combining dense search, lexical retrieval, and cross-encoder reranking
-- Created an **evaluation workflow** comparing retrieval strategies with **RAGAS metrics**
-
-## Deployment Readiness
-
-The system is currently strong as a:
-
-- portfolio project
-- local demo
-- recruiter showcase
-- base for cloud deployment
-
-Before calling it enterprise production-ready, the next upgrades would be:
-
-- Docker/containerization
-- CI/CD
-- automated tests
-- observability and monitoring
-- auth / rate limiting
-- persistent secrets management
-
-## Notes
-
-- If Groq is unavailable, the app falls back to grounded local-style responses rather than failing hard
-- Retrieval quality depends on the coverage of the provided news dataset
-- For recruiter presentation, a **demo video + screenshots + this README** will significantly improve impact
-
-## Author
-
-**Samyak**
-
-If you use this project on your resume, describe it as:
-
-> Built NewsLens, a production-style multi-document RAG platform for news search, summarization, conversational retrieval, and trend analysis using FastAPI, Gradio, ChromaDB, hybrid retrieval, reranking, and Groq.
